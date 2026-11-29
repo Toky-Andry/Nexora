@@ -50,6 +50,7 @@
           <a href="#fonctionnalites">Fonctionnalités</a>
           <a href="#studio">Studio</a>
           <a href="#avis">Avis</a>
+          <a href="#tarifs">Tarifs</a>
         </nav>
 
         <div class="nav__actions">
@@ -282,13 +283,93 @@
         </div>
       </section>
 
-      <!-- 05 — CTA -->
+      <!-- 05 — Tarifs -->
+      <section class="panel panel--pricing" id="tarifs" data-label="Tarifs">
+        <div class="wrap">
+          <div class="pricing anim" style="--i: 0">
+            <p class="eyebrow eyebrow--plain">05 — Tarifs</p>
+            <h2>Un prix simple,<br />un rendu sans limite.</h2>
+            <p class="lead lead--center">
+              Changez d’offre quand vous voulez. Vos scènes, vos matières et vos
+              timelines restent intactes.
+            </p>
+
+            <div class="billing" role="group" aria-label="Période de facturation">
+              <button class="billing__opt is-active" type="button" data-billing="month" aria-pressed="true">
+                Mensuel
+              </button>
+              <button class="billing__opt" type="button" data-billing="year" aria-pressed="false">
+                Annuel <span>−20 %</span>
+              </button>
+            </div>
+
+            <div class="plans">
+              <article class="plan">
+                <h3>Découverte</h3>
+                <p class="plan__desc">Pour tester le studio.</p>
+                <p class="plan__price">
+                  <span class="plan__amount" data-month="0" data-year="0">0 €</span>
+                  <span class="plan__per">/ mois</span>
+                </p>
+                <ul class="plan__list">
+                  <li>1 scène active</li>
+                  <li>Export WebGL</li>
+                  <li>Communauté Discord</li>
+                </ul>
+                <a class="btn btn--ghost" href="#commencer">Commencer</a>
+              </article>
+
+              <article class="plan is-featured">
+                <span class="plan__badge">Populaire</span>
+                <h3>Studio</h3>
+                <p class="plan__desc">Pour les projets clients.</p>
+                <p class="plan__price">
+                  <span class="plan__amount" data-month="29" data-year="23">29 €</span>
+                  <span class="plan__per">/ mois</span>
+                </p>
+                <ul class="plan__list">
+                  <li>10 scènes actives</li>
+                  <li>Timeline et interactions</li>
+                  <li>Export 4K · 60 fps</li>
+                  <li>Support sous 48 h</li>
+                </ul>
+                <a class="btn btn--primary" href="#commencer">
+                  Essayer 14 jours
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </article>
+
+              <article class="plan">
+                <h3>Échelle</h3>
+                <p class="plan__desc">Pour les équipes produit.</p>
+                <p class="plan__price">
+                  <span class="plan__amount" data-month="89" data-year="71">89 €</span>
+                  <span class="plan__per">/ mois</span>
+                </p>
+                <ul class="plan__list">
+                  <li>Scènes illimitées</li>
+                  <li>Collaboration en temps réel</li>
+                  <li>API et webhooks</li>
+                  <li>SLA 99,9 %</li>
+                </ul>
+                <a class="btn btn--ghost" href="mailto:hello@nexora.studio">Parler à l’équipe</a>
+              </article>
+            </div>
+
+            <p class="pricing__note">Tarifs hors taxes · annuel : deux mois offerts</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 — CTA -->
       <section class="panel panel--cta" id="commencer" data-label="Commencer">
         <div class="wrap panel__grid panel__grid--center">
           <div class="cta-card anim" style="--i: 1">
             <p class="eyebrow anim" style="--i: 0">
               <span class="eyebrow__dot" aria-hidden="true"></span>
-              05 — Prêt à commencer ?
+              06 — Prêt à commencer ?
             </p>
             <h2 class="anim" style="--i: 1">Votre prochaine page<br />aura du relief.</h2>
             <p class="lead lead--center anim" style="--i: 2">
@@ -327,13 +408,16 @@
       <button class="dot" type="button" data-index="3" aria-label="Aller aux avis">
         <span>Avis</span>
       </button>
-      <button class="dot" type="button" data-index="4" aria-label="Aller au formulaire d’inscription">
+      <button class="dot" type="button" data-index="4" aria-label="Aller aux tarifs">
+        <span>Tarifs</span>
+      </button>
+      <button class="dot" type="button" data-index="5" aria-label="Aller au formulaire d’inscription">
         <span>Go</span>
       </button>
     </nav>
 
     <div class="hud" aria-hidden="true">
-      <span class="hud__count"><span id="current">01</span> / 05</span>
+      <span class="hud__count"><span id="current">01</span> / 06</span>
       <span class="hud__label" id="hud-label">Introduction</span>
     </div>
 

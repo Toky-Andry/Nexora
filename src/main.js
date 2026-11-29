@@ -905,6 +905,7 @@ const acts = [
   { key: 'grid', pos: [0, -1.05, -0.7], scale: 1.08, cam: [0, 0.35, 8.1], fov: 48 },
   { key: 'knot', pos: [1.9, 0.04, 0], scale: 1, cam: [-0.1, 0, 6.9], fov: 45 },
   { key: 'vortex', pos: [0, 0, -0.9], scale: 1.3, cam: [0, 0, 8.4], fov: 47 },
+  { key: 'grid', pos: [0, -2.15, -1.4], scale: 0.9, cam: [0, 0.15, 8.9], fov: 50 },
   { key: 'prism', pos: [0, 0, -0.4], scale: 1.12, cam: [0, 0, 6.5], fov: 42 },
 ];
 
@@ -1094,11 +1095,36 @@ const palette = initCommandPalette({
     { id: 'go-1', label: 'Fonctionnalités', hint: 'Page 02', group: 'Sections', keywords: 'features cartes modules', run: () => goTo(1) },
     { id: 'go-2', label: 'Le studio', hint: 'Page 03', group: 'Sections', keywords: 'scène rendu matière', run: () => goTo(2) },
     { id: 'go-3', label: 'Avis clients', hint: 'Page 04', group: 'Sections', keywords: 'témoignage chiffres', run: () => goTo(3) },
-    { id: 'go-4', label: 'Commencer', hint: 'Page 05', group: 'Sections', keywords: 'essayer compte cta', run: () => goTo(4) },
+    { id: 'go-4', label: 'Tarifs', hint: 'Page 05', group: 'Sections', keywords: 'prix offres abonnement plans tarif', run: () => goTo(4) },
+    { id: 'go-5', label: 'Commencer', hint: 'Page 06', group: 'Sections', keywords: 'essayer compte cta', run: () => goTo(5) },
     { id: 'q-perf', label: 'Qualité : performance', hint: 'Rendu léger', group: 'Rendu 3D', keywords: 'batterie mobile faible lent', run: () => setQuality(0) },
     { id: 'q-balanced', label: 'Qualité : équilibré', hint: 'Par défaut', group: 'Rendu 3D', keywords: 'normal auto', run: () => setQuality(1) },
     { id: 'q-high', label: 'Qualité : haute', hint: 'Écrans rapides', group: 'Rendu 3D', keywords: 'maximum netteté bloom', run: () => setQuality(2) },
   ],
+});
+
+/* --- Tarifs : bascule mensuel / annuel ----------------------------------- */
+
+const billingOptions = Array.from(document.querySelectorAll('[data-billing]'));
+const priceAmounts = Array.from(document.querySelectorAll('.plan__amount'));
+
+billingOptions.forEach((option) => {
+  option.addEventListener('click', () => {
+    const period = option.dataset.billing === 'year' ? 'year' : 'month';
+
+    billingOptions.forEach((other) => {
+      const isActive = other === option;
+      other.classList.toggle('is-active', isActive);
+      other.setAttribute('aria-pressed', String(isActive));
+    });
+
+    priceAmounts.forEach((amount) => {
+      amount.textContent = `${amount.dataset[period]} €`;
+      amount.classList.remove('is-bump');
+      void amount.offsetWidth;
+      amount.classList.add('is-bump');
+    });
+  });
 });
 
 window.addEventListener(
@@ -1106,6 +1132,10 @@ window.addEventListener(
   (event) => {
     if (palette.isOpen()) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+    /* Ne pas detourner les touches des contrôles natifs (boutons, liens). */
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('button, a, input, textarea, select, [contenteditable="true"]')) return;
 
     const next = ['ArrowDown', 'PageDown', 'ArrowRight', ' '].includes(event.key);
     const prev = ['ArrowUp', 'PageUp', 'ArrowLeft'].includes(event.key);
