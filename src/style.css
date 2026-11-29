@@ -1013,14 +1013,14 @@ html.is-ready .loader {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(780px, 100%);
-  padding: clamp(34px, 5vw, 58px) clamp(22px, 4vw, 58px);
-  border-radius: 30px;
+  width: min(468px, 100%);
+  padding: clamp(26px, 3.4vw, 38px) clamp(22px, 3vw, 36px);
+  border-radius: 22px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: linear-gradient(158deg, rgba(26, 19, 52, 0.8), rgba(7, 5, 14, 0.72));
   backdrop-filter: blur(16px) saturate(130%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
-  box-shadow: 0 50px 130px -70px rgba(139, 92, 246, 0.9),
+  box-shadow: 0 44px 110px -72px rgba(139, 92, 246, 0.9),
     inset 0 1px 0 rgba(255, 255, 255, 0.09);
   text-align: center;
   overflow: hidden;
@@ -1029,10 +1029,10 @@ html.is-ready .loader {
 .cta-card::before {
   content: '';
   position: absolute;
-  top: -230px;
+  top: -190px;
   left: 50%;
-  width: 460px;
-  height: 460px;
+  width: 360px;
+  height: 360px;
   transform: translateX(-50%);
   background: radial-gradient(circle, rgba(139, 92, 246, 0.35), transparent 68%);
   pointer-events: none;
@@ -1042,8 +1042,52 @@ html.is-ready .loader {
   position: relative;
 }
 
+/* Carte resserrée : titre, texte et boutons au même calibre, pour une fin de
+   page discrète plutôt qu'une bannière publicitaire. */
+
 .cta-card h2 {
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-size: clamp(1.16rem, 1.75vw, 1.46rem);
+  line-height: 1.22;
+  letter-spacing: -0.028em;
+  margin-bottom: 10px;
+}
+
+.cta-card .eyebrow {
+  font-size: 0.64rem;
+  letter-spacing: 0.13em;
+  margin-bottom: 14px;
+}
+
+.cta-card .eyebrow::before,
+.cta-card .eyebrow::after {
+  width: 18px;
+}
+
+.cta-card .lead {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  max-width: 320px;
+  margin-bottom: 20px;
+}
+
+.cta-card .actions {
+  gap: 9px;
+}
+
+.cta-card .btn {
+  padding: 9px 17px;
+  font-size: 0.82rem;
+}
+
+.cta-card .btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cta-card .footnote {
+  margin-top: 18px;
+  font-size: 0.67rem;
+  letter-spacing: 0.01em;
 }
 
 /* --- Navigation par points + HUD ------------------------------------------ */
@@ -1352,8 +1396,8 @@ html.is-ready .loader {
     margin-bottom: 32px;
   }
 
-  .cta-card {
-    border-radius: 24px;
+  .cta-card .actions {
+    width: 100%;
   }
 }
 
