@@ -845,16 +845,48 @@ composer.setSize(window.innerWidth, window.innerHeight);
 composer.addPass(new RenderPass(scene, camera));
 
 /* Trois profils de rendu. Le bloom est calculé à résolution réduite : c'est
-   ce qui coûte le plus cher en fill rate, et l'écart visuel est minime. */
+   ce qui coûte le plus cher en fill rate, et l'écart visuel est minime.
+   `pixels` plafonne le nombre de pixels réellement dessinés : un écran 4K
+   n'a pas besoin de 8 millions de pixels pour une scène qui bouge. */
 const qualityTiers = [
-  { id: 'perf', label: 'Performance', pixelRatio: 1, bloom: 0.55, bloomScale: 0.34 },
-  { id: 'balanced', label: 'Équilibré', pixelRatio: 1.4, bloom: 0.7, bloomScale: 0.48 },
-  { id: 'high', label: 'Haute', pixelRatio: 2, bloom: 0.82, bloomScale: 0.6 },
+  { id: 'perf', label: 'Performance', pixelRatio: 1, bloom: 0.55, bloomScale: 0.34, pixels: 2.1e6 },
+  { id: 'balanced', label: 'Équilibré', pixelRatio: 1.4, bloom: 0.7, bloomScale: 0.48, pixels: 3.7e6 },
+  { id: 'high', label: 'Haute', pixelRatio: 2, bloom: 0.82, bloomScale: 0.6, pixels: 6e6 },
 ];
 
-let qualityIndex = narrow() ? 0 : 1;
+/* --- Détection de la machine --------------------------------------------
+   Le profil de départ est choisi d'après le matériel, puis la boucle de
+   rendu le corrige dans les deux sens. Ce n'est donc qu'un point de départ.
+   `deviceMemory` manque sur Safari et Firefox : on ne conclut jamais d'une
+   information absente, on reste alors sur le profil du milieu. */
+
+const gpuName = (() => {
+  try {
+    const gl = renderer.getContext();
+    const debug = gl.getExtension('WEBGL_debug_renderer_info');
+    return String(debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : '').toLowerCase();
+  } catch {
+    return '';
+  }
+})();
+
+const softwareGpu = /swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic|mesa offscreen/.test(gpuName);
+const memoryGb = Number(navigator.deviceMemory) || 0;
+const cores = Number(navigator.hardwareConcurrency) || 0;
+
+function initialQuality() {
+  if (softwareGpu || reduceMotion) return 0;
+  if (narrow() || window.innerWidth < window.innerHeight) return 0;
+  if ((memoryGb > 0 && memoryGb <= 4) || (cores > 0 && cores <= 4)) return 0;
+  if (memoryGb >= 8 && cores >= 8) return 2;
+  return 1;
+}
+
+let qualityIndex = initialQuality();
 let bloomBase = qualityTiers[qualityIndex].bloom;
 let autoQuality = true;
+let qualityCeiling = qualityTiers.length - 1;
+let smoothWindows = 0;
 
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
@@ -867,9 +899,12 @@ composer.addPass(new OutputPass());
 
 function applyQuality() {
   const tier = qualityTiers[qualityIndex];
-  const ratio = Math.min(window.devicePixelRatio || 1, tier.pixelRatio);
   const width = window.innerWidth;
   const height = window.innerHeight;
+  const budget = Math.sqrt(tier.pixels / Math.max(width * height, 1));
+  const ratio = Math.min(window.devicePixelRatio || 1, tier.pixelRatio, Math.max(budget, 0.72));
+
+  html.dataset.quality = tier.id;
 
   renderer.setPixelRatio(ratio);
   renderer.setSize(width, height, false);
@@ -1098,7 +1133,7 @@ const palette = initCommandPalette({
     { id: 'go-4', label: 'Tarifs', hint: 'Page 05', group: 'Sections', keywords: 'prix offres abonnement plans tarif', run: () => goTo(4) },
     { id: 'go-5', label: 'Commencer', hint: 'Page 06', group: 'Sections', keywords: 'essayer compte cta', run: () => goTo(5) },
     { id: 'q-perf', label: 'Qualité : performance', hint: 'Rendu léger', group: 'Rendu 3D', keywords: 'batterie mobile faible lent', run: () => setQuality(0) },
-    { id: 'q-balanced', label: 'Qualité : équilibré', hint: 'Par défaut', group: 'Rendu 3D', keywords: 'normal auto', run: () => setQuality(1) },
+    { id: 'q-balanced', label: 'Qualité : équilibré', hint: 'Selon la machine', group: 'Rendu 3D', keywords: 'normal auto', run: () => setQuality(1) },
     { id: 'q-high', label: 'Qualité : haute', hint: 'Écrans rapides', group: 'Rendu 3D', keywords: 'maximum netteté bloom', run: () => setQuality(2) },
   ],
 });
@@ -1327,14 +1362,16 @@ function frame(now) {
     measurePanels();
   }
 
-  /* Qualité automatique : si la machine peine, on descend d'un cran
-     (une seule fois par palier, jamais de remontée automatique). */
+  /* Qualité automatique : le profil suit la machine dans les deux sens.
+     Mesure par fenêtres de ~2,2 s : on descend dès que ça rame, on remonte
+     après deux fenêtres franchement fluides (≈ 4,4 s). */
   if (sceneReady && autoQuality && elapsed > 2.5) {
     if (rawDt > 0.25) {
       /* Reprise d'onglet ou micro-blocage : on jette la mesure au lieu de
          la prendre pour une machine lente. */
       fpsFrames = 0;
       fpsTime = 0;
+      smoothWindows = 0;
     } else {
       fpsFrames += 1;
       fpsTime += rawDt;
@@ -1344,9 +1381,24 @@ function frame(now) {
         fpsFrames = 0;
         fpsTime = 0;
 
-        if (fps < 46 && qualityIndex > 0) {
-          qualityIndex -= 1;
-          applyQuality();
+        if (fps < 46) {
+          smoothWindows = 0;
+          if (qualityIndex > 0) {
+            /* Une montée qui ne tient pas abaisse le plafond : plus de
+               va-et-vient entre deux profils sur une machine limite. */
+            if (qualityCeiling === qualityIndex) qualityCeiling = qualityIndex - 1;
+            qualityIndex -= 1;
+            applyQuality();
+          }
+        } else if (fps > 57 && qualityIndex < qualityCeiling) {
+          smoothWindows += 1;
+          if (smoothWindows >= 2) {
+            smoothWindows = 0;
+            qualityIndex += 1;
+            applyQuality();
+          }
+        } else {
+          smoothWindows = 0;
         }
       }
     }
