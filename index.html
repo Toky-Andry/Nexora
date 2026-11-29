@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexora — Une expérience 3D page par page</title>
+    <meta
+      name="description"
+      content="Nexora, le studio 3D temps réel. Un site expérientiel : chaque page dévoile sa propre scène animée en Three.js."
+    />
+    <meta name="theme-color" content="#05040a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b0718'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23a78bfa' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__orb">
+        <span class="loader__ring"></span>
+        <span class="loader__core"></span>
+      </div>
+      <p class="loader__word">Nexora</p>
+      <div class="loader__bar"><span id="loader-bar"></span></div>
+      <p class="loader__pct"><span id="loader-pct">0</span>% — calibration de la scène</p>
+    </div>
+
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+    <header class="nav">
+      <div class="nav__inner">
+        <a class="logo" href="#accueil" aria-label="Nexora, accueil">
+          <span class="logo__mark" aria-hidden="true"></span>
+          <span class="logo__text">Nexora</span>
+          <span class="logo__tag">3D</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Navigation principale">
+          <a href="#fonctionnalites">Fonctionnalités</a>
+          <a href="#studio">Studio</a>
+          <a href="#avis">Avis</a>
+        </nav>
+
+        <div class="nav__actions">
+          <button class="nav__cmdk" type="button" data-cmdk-open aria-label="Ouvrir la palette de commandes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3.2" y="4.6" width="17.6" height="14.8" rx="3.4" />
+              <path d="M7.4 9.8h5.2M7.4 13.6h3.2" stroke-linecap="round" />
+              <path d="m15.4 12.3 3 2.5-3 2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="nav__cmdk-keys">Ctrl K</span>
+          </button>
+          <a class="btn btn--small btn--primary" href="#commencer">Essayer</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 01 — Intro -->
+      <section class="panel panel--hero is-active" id="accueil" data-label="Introduction">
+        <div class="wrap panel__grid panel__grid--hero">
+          <div class="panel__content">
+            <p class="eyebrow anim" style="--i: 0">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              Studio 3D temps réel
+            </p>
+
+            <h1 class="hero-title anim" style="--i: 1">
+              Donnez une <em>dimension</em><br />
+              <span class="outline">à vos idées.</span>
+            </h1>
+
+            <p class="lead anim" style="--i: 2">
+              Chaque page de ce site est une scène : elle s’allume, tourne et se
+              transforme pendant que vous avancez. Bienvenue dans une navigation
+              qui a du relief.
+            </p>
+
+            <div class="actions anim" style="--i: 3">
+              <a class="btn btn--primary" href="#commencer">
+                Créer ma scène
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#studio">
+                <span class="btn__play" aria-hidden="true"></span>
+                Voir le studio
+              </a>
+            </div>
+
+            <ul class="hero-meta anim" style="--i: 4">
+              <li><strong>4</strong><span>scènes WebGL</span></li>
+              <li><strong>60</strong><span>images / s</span></li>
+              <li><strong>PBR</strong><span>rendu temps réel</span></li>
+            </ul>
+
+            <p class="hint anim" style="--i: 5">
+              <span class="hint__key" aria-hidden="true">↓</span>
+              Bougez la souris — la scène vous suit
+            </p>
+          </div>
+
+          <div class="scene-picker anim" style="--i: 6" role="group" aria-label="Changer de scène 3D">
+            <p class="scene-picker__label">
+              <span class="scene-picker__live" aria-hidden="true"></span>
+              Scènes temps réel
+            </p>
+
+            <div class="scene-picker__grid">
+              <button class="scene-chip is-active" type="button" data-scene="0" aria-pressed="true" aria-label="Scène prisme de verre">
+                <span class="scene-chip__thumb scene-chip__thumb--prism" aria-hidden="true"></span>
+                <span class="scene-chip__num">01</span>
+                <span class="scene-chip__text"><strong>Prisme</strong><span>verre · bloom</span></span>
+              </button>
+
+              <button class="scene-chip" type="button" data-scene="1" aria-pressed="false" aria-label="Scène grille réactive">
+                <span class="scene-chip__thumb scene-chip__thumb--grid" aria-hidden="true"></span>
+                <span class="scene-chip__num">02</span>
+                <span class="scene-chip__text"><strong>Grille</strong><span>modules PBR</span></span>
+              </button>
+
+              <button class="scene-chip" type="button" data-scene="2" aria-pressed="false" aria-label="Scène nœud métallique">
+                <span class="scene-chip__thumb scene-chip__thumb--knot" aria-hidden="true"></span>
+                <span class="scene-chip__num">03</span>
+                <span class="scene-chip__text"><strong>Nœud</strong><span>métal liquide</span></span>
+              </button>
+
+              <button class="scene-chip" type="button" data-scene="3" aria-pressed="false" aria-label="Scène vortex de particules">
+                <span class="scene-chip__thumb scene-chip__thumb--vortex" aria-hidden="true"></span>
+                <span class="scene-chip__num">04</span>
+                <span class="scene-chip__text"><strong>Vortex</strong><span>2 100 points</span></span>
+              </button>
+            </div>
+
+            <p class="scene-picker__hint">Cliquez : la scène implose, tourne, explose</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — Fonctionnalités -->
+      <section class="panel panel--features" id="fonctionnalites" data-label="Fonctionnalités">
+        <div class="wrap">
+          <div class="features__head">
+            <p class="eyebrow eyebrow--plain anim" style="--i: 0">02 — Fonctionnalités</p>
+            <h2 class="anim" style="--i: 1">Chaque page,<br />une nouvelle scène.</h2>
+            <p class="lead anim" style="--i: 2">
+              Une grille de modules qui ondule au rythme de votre défilement.
+              Le même moteur anime vos interfaces, vos produits et vos récits.
+            </p>
+          </div>
+
+          <div class="cards anim" style="--i: 3">
+            <article class="card">
+              <div class="card__top">
+                <span class="card__num">01</span>
+                <span class="card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2.8 21 7.4v9.2L12 21.2 3 16.6V7.4Z" stroke-linejoin="round" />
+                    <path d="M3 7.4 12 12l9-4.6M12 12v9.2" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+              <h3>Rendu temps réel</h3>
+              <p>60 images par seconde, du mobile au grand écran, avec éclairage physique et bloom.</p>
+            </article>
+
+            <article class="card">
+              <div class="card__top">
+                <span class="card__num">02</span>
+                <span class="card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 8h10M18 8h2M4 16h4M12 16h8" stroke-linecap="round" />
+                    <circle cx="16" cy="8" r="2.4" />
+                    <circle cx="10" cy="16" r="2.4" />
+                  </svg>
+                </span>
+              </div>
+              <h3>Éditeur visuel</h3>
+              <p>Composez vos scènes en glisser-déposer, sans code, et prévisualisez instantanément.</p>
+            </article>
+
+            <article class="card">
+              <div class="card__top">
+                <span class="card__num">03</span>
+                <span class="card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="m12 3 8 4.2-8 4.2-8-4.2Z" stroke-linejoin="round" />
+                    <path d="m4 12 8 4.2 8-4.2M4 16.6 12 21l8-4.4" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+              <h3>Transitions de page</h3>
+              <p>Chaque section amène sa propre chorégraphie 3D, fluide et synchronisée au scroll.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 — Studio -->
+      <section class="panel panel--studio" id="studio" data-label="Le studio">
+        <div class="wrap panel__grid">
+          <div class="panel__content">
+            <p class="eyebrow eyebrow--plain anim" style="--i: 0">03 — Le studio</p>
+            <h2 class="anim" style="--i: 1">Une matière<br />qui réagit.</h2>
+            <p class="lead anim" style="--i: 2">
+              Des nœuds, des lumières, des reflets : la matière se déforme sous
+              la souris et suit votre parcours. Aucun temps de calcul, tout est
+              déjà là.
+            </p>
+
+            <ul class="checklist anim" style="--i: 3">
+              <li>Bibliothèque de matières et d’éclairages</li>
+              <li>Timeline d’interactions au scroll</li>
+              <li>Export WebGL, vidéo 4K et assets optimisés</li>
+            </ul>
+
+            <div class="specs anim" style="--i: 4">
+              <div><span>Pipeline</span><strong>WebGL 2</strong></div>
+              <div><span>Matières</span><strong>PBR + IBL</strong></div>
+              <div><span>Sortie</span><strong>4K / 60 fps</strong></div>
+            </div>
+
+            <a class="link-arrow anim" style="--i: 5" href="#commencer">
+              Essayer le studio
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 — Avis + chiffres -->
+      <section class="panel panel--quote" id="avis" data-label="Avis">
+        <div class="wrap panel__grid panel__grid--center">
+          <div class="panel__content panel__content--center">
+            <p class="eyebrow eyebrow--plain anim" style="--i: 0">04 — Ils créent avec Nexora</p>
+
+            <blockquote class="quote anim" style="--i: 1">
+              <span class="quote__mark" aria-hidden="true">“</span>
+              <p>
+                On présente désormais une scène interactive, plus une planche de
+                rendus fixes. Nos clients signent plus vite.
+              </p>
+            </blockquote>
+
+            <div class="quote-author anim" style="--i: 2">
+              <span class="avatar" aria-hidden="true">CR</span>
+              <div>
+                <strong>Camille Roux</strong>
+                <span>Directrice artistique · Atelier 9</span>
+              </div>
+            </div>
+
+            <dl class="stats anim" style="--i: 3">
+              <div>
+                <dt>Créateurs</dt>
+                <dd><span data-count="120" data-suffix="k+">120k+</span></dd>
+              </div>
+              <div>
+                <dt>Note moyenne</dt>
+                <dd><span data-count="4.9" data-decimals="1" data-suffix="/5">4,9/5</span></dd>
+              </div>
+              <div>
+                <dt>Disponibilité</dt>
+                <dd><span data-count="99.99" data-decimals="2" data-suffix="%">99,99%</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 — CTA -->
+      <section class="panel panel--cta" id="commencer" data-label="Commencer">
+        <div class="wrap panel__grid panel__grid--center">
+          <div class="cta-card anim" style="--i: 1">
+            <p class="eyebrow anim" style="--i: 0">
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              05 — Prêt à commencer ?
+            </p>
+            <h2 class="anim" style="--i: 1">Votre prochaine page<br />aura du relief.</h2>
+            <p class="lead lead--center anim" style="--i: 2">
+              Créez votre première scène en moins de dix minutes. Gratuit, sans
+              carte bancaire, sans installation.
+            </p>
+
+            <div class="actions actions--center anim" style="--i: 3">
+              <a class="btn btn--primary" href="#accueil">
+                Créer mon compte
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="mailto:hello@nexora.studio">Parler à l’équipe</a>
+            </div>
+
+            <p class="footnote anim" style="--i: 4">
+              © <span id="year">2026</span> Nexora Studio · Animé avec Three.js
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="dots" aria-label="Navigation par page">
+      <button class="dot is-active" type="button" data-index="0" aria-label="Aller à l’introduction" aria-current="true">
+        <span>Intro</span>
+      </button>
+      <button class="dot" type="button" data-index="1" aria-label="Aller aux fonctionnalités">
+        <span>Fonctions</span>
+      </button>
+      <button class="dot" type="button" data-index="2" aria-label="Aller au studio">
+        <span>Studio</span>
+      </button>
+      <button class="dot" type="button" data-index="3" aria-label="Aller aux avis">
+        <span>Avis</span>
+      </button>
+      <button class="dot" type="button" data-index="4" aria-label="Aller au formulaire d’inscription">
+        <span>Go</span>
+      </button>
+    </nav>
+
+    <div class="hud" aria-hidden="true">
+      <span class="hud__count"><span id="current">01</span> / 05</span>
+      <span class="hud__label" id="hud-label">Introduction</span>
+    </div>
+
+    <div class="cmdk" id="cmdk" hidden>
+      <div class="cmdk__backdrop" data-cmdk-close></div>
+
+      <div class="cmdk__panel" role="dialog" aria-modal="true" aria-labelledby="cmdk-title">
+        <h2 class="visually-hidden" id="cmdk-title">Palette de commandes</h2>
+
+        <div class="cmdk__field">
+          <svg class="cmdk__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.4" />
+            <path d="m15.8 15.8 4.4 4.4" stroke-linecap="round" />
+          </svg>
+          <input
+            class="cmdk__input"
+            id="cmdk-input"
+            type="text"
+            placeholder="Aller à une section, régler la qualité…"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="cmdk-list"
+            aria-autocomplete="list"
+            aria-label="Rechercher une commande"
+          />
+          <button class="cmdk__close" id="cmdk-close" type="button" aria-label="Fermer la palette">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <ul class="cmdk__list" id="cmdk-list" role="listbox" aria-label="Commandes disponibles"></ul>
+
+        <div class="cmdk__foot" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span>
+          <span><kbd>↵</kbd> sélectionner</span>
+          <span><kbd>esc</kbd> fermer</span>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

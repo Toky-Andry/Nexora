@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+
+# Build (régénéré par `npm run build`)
+dist/
+
+# Outils locaux
+.freebuff/
+
+# Environnement
+.env
+.env.*
+!.env.example
+
+# Captures et fichiers locaux
+screenshot.png
+*.log
+.DS_Store
+Thumbs.db
