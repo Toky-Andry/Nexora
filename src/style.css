@@ -339,6 +339,25 @@ html.is-ready .loader {
   color: #b9b2d4;
 }
 
+.contact {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+  color: #8b85a8;
+}
+
+.contact a {
+  color: #ddd2ff;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.35);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.contact a:hover {
+  color: #fff;
+  border-color: rgba(94, 234, 212, 0.6);
+}
+
 .nav__links {
   display: flex;
   gap: 32px;
@@ -1097,6 +1116,11 @@ html.is-ready .loader {
   line-height: 1.6;
   max-width: 320px;
   margin-bottom: 20px;
+}
+
+.cta-card .contact {
+  margin-top: 16px;
+  font-size: 0.78rem;
 }
 
 .cta-card .actions {
