@@ -1009,35 +1009,6 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 let activeIndex = 0;
 let lastSceneKey = 'prism';
 
-const countFormat = (decimals) =>
-  new Intl.NumberFormat('fr-FR', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
-
-function animateStats(panel) {
-  panel.querySelectorAll('[data-count]').forEach((el) => {
-    if (el.dataset.done) return;
-    el.dataset.done = '1';
-
-    const target = Number(el.dataset.count);
-    const decimals = Number(el.dataset.decimals || 0);
-    const suffix = el.dataset.suffix || '';
-    const format = countFormat(decimals);
-    const start = performance.now();
-    const duration = 1500;
-
-    const step = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = format.format(target * eased) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    };
-
-    requestAnimationFrame(step);
-  });
-}
-
 function setActive(index) {
   const clamped = Math.min(Math.max(index, 0), panels.length - 1);
   if (clamped === activeIndex && panels[clamped].classList.contains('is-active')) return;
@@ -1067,8 +1038,6 @@ function setActive(index) {
     lastSceneKey = key;
     triggerBurst();
   }
-
-  animateStats(panels[clamped]);
 }
 
 /* Les positions des panneaux sont mesurées une seule fois : lire offsetTop
@@ -1129,37 +1098,13 @@ const palette = initCommandPalette({
     { id: 'go-0', label: 'Introduction', hint: 'Page 01', group: 'Sections', keywords: 'accueil hero début haut', run: () => goTo(0) },
     { id: 'go-1', label: 'Fonctionnalités', hint: 'Page 02', group: 'Sections', keywords: 'features cartes modules', run: () => goTo(1) },
     { id: 'go-2', label: 'Le studio', hint: 'Page 03', group: 'Sections', keywords: 'scène rendu matière', run: () => goTo(2) },
-    { id: 'go-3', label: 'Avis clients', hint: 'Page 04', group: 'Sections', keywords: 'témoignage chiffres', run: () => goTo(3) },
-    { id: 'go-4', label: 'Tarifs', hint: 'Page 05', group: 'Sections', keywords: 'prix offres abonnement plans tarif', run: () => goTo(4) },
+    { id: 'go-3', label: 'Méthode', hint: 'Page 04', group: 'Sections', keywords: 'approche étapes cadrage maquette livraison', run: () => goTo(3) },
+    { id: 'go-4', label: 'Prestations', hint: 'Page 05', group: 'Sections', keywords: 'prix tarifs offres devis budget projet', run: () => goTo(4) },
     { id: 'go-5', label: 'Commencer', hint: 'Page 06', group: 'Sections', keywords: 'essayer compte cta', run: () => goTo(5) },
     { id: 'q-perf', label: 'Qualité : performance', hint: 'Rendu léger', group: 'Rendu 3D', keywords: 'batterie mobile faible lent', run: () => setQuality(0) },
     { id: 'q-balanced', label: 'Qualité : équilibré', hint: 'Selon la machine', group: 'Rendu 3D', keywords: 'normal auto', run: () => setQuality(1) },
     { id: 'q-high', label: 'Qualité : haute', hint: 'Écrans rapides', group: 'Rendu 3D', keywords: 'maximum netteté bloom', run: () => setQuality(2) },
   ],
-});
-
-/* --- Tarifs : bascule mensuel / annuel ----------------------------------- */
-
-const billingOptions = Array.from(document.querySelectorAll('[data-billing]'));
-const priceAmounts = Array.from(document.querySelectorAll('.plan__amount'));
-
-billingOptions.forEach((option) => {
-  option.addEventListener('click', () => {
-    const period = option.dataset.billing === 'year' ? 'year' : 'month';
-
-    billingOptions.forEach((other) => {
-      const isActive = other === option;
-      other.classList.toggle('is-active', isActive);
-      other.setAttribute('aria-pressed', String(isActive));
-    });
-
-    priceAmounts.forEach((amount) => {
-      amount.textContent = `${amount.dataset[period]} €`;
-      amount.classList.remove('is-bump');
-      void amount.offsetWidth;
-      amount.classList.add('is-bump');
-    });
-  });
 });
 
 window.addEventListener(
@@ -1204,7 +1149,6 @@ window.addEventListener(
 measurePanels();
 readScroll();
 setActive(0);
-animateStats(panels[0]);
 
 /* Les polices web peuvent décaler la mise en page une fois chargées. */
 document.fonts?.ready.then(() => {
