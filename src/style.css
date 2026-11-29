@@ -306,8 +306,37 @@ html.is-ready .loader {
   transform: rotate(-8deg);
 }
 
+.logo__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1;
+}
+
 .logo__text {
   letter-spacing: -0.012em;
+}
+
+.logo__by {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  color: #918bab;
+  transition: color 0.25s ease;
+}
+
+.logo:hover .logo__by {
+  color: #ddd2ff;
+}
+
+.signature {
+  margin-top: 10px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #b9b2d4;
 }
 
 .nav__links {
@@ -1298,6 +1327,10 @@ html.is-ready .loader {
 
   .nav__links {
     display: none;
+  }
+
+  .logo__by {
+    font-size: 0.56rem;
   }
 
   .cursor-glow {
