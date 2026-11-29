@@ -294,31 +294,20 @@ html.is-ready .loader {
 }
 
 .logo__mark {
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  background: conic-gradient(from 200deg, #a78bfa, #22d3ee, #7c3aed, #a78bfa);
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.65), inset 0 0 6px rgba(0, 0, 0, 0.6);
-  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 9px rgba(139, 92, 246, 0.5));
+  transition: filter 0.3s ease, transform 0.4s var(--ease);
 }
 
-.logo__mark::after {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border-radius: 50%;
-  background: #07050e;
+.logo:hover .logo__mark {
+  filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.85));
+  transform: rotate(-8deg);
 }
 
-.logo__tag {
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
-  padding: 3px 6px;
-  border-radius: 5px;
-  border: 1px solid rgba(139, 92, 246, 0.35);
-  color: #c9bcff;
-  background: rgba(139, 92, 246, 0.12);
-  transform: translateY(-1px);
+.logo__text {
+  letter-spacing: -0.012em;
 }
 
 .nav__links {
@@ -566,41 +555,43 @@ html.is-ready .loader {
 
 /* --- Typographie commune -------------------------------------------------- */
 
+/* Étiquette de section : un filet court devant le texte, répété de l’autre
+   côté lorsque la colonne est centrée. */
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 0.71rem;
+  gap: 12px;
+  margin-bottom: 26px;
+  font-size: 0.69rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #d6cff5;
-  padding: 7px 15px 7px 11px;
-  border: 1px solid rgba(167, 139, 250, 0.24);
-  background: linear-gradient(120deg, rgba(139, 92, 246, 0.16), rgba(34, 211, 238, 0.06));
-  border-radius: 100px;
-  backdrop-filter: blur(10px);
-  margin-bottom: 28px;
+  color: #cdc5ec;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  flex-shrink: 0;
+  background: rgba(167, 139, 250, 0.45);
+}
+
+.eyebrow::after {
+  display: none;
+}
+
+.panel__content--center .eyebrow::after,
+.pricing .eyebrow::after,
+.cta-card .eyebrow::after {
+  display: block;
 }
 
 .eyebrow--plain {
-  border: 0;
-  background: none;
-  backdrop-filter: none;
-  padding: 0;
-  color: #a78bfa;
+  color: #9a92bb;
   margin-bottom: 18px;
-  letter-spacing: 0.2em;
-}
-
-.eyebrow__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 12px var(--teal);
-  animation: pulse 2.4s ease-in-out infinite;
-  flex-shrink: 0;
 }
 
 .hero-title {
@@ -1325,10 +1316,6 @@ html.is-ready .loader {
   .nav__inner {
     padding: 8px 8px 8px 15px;
     width: calc(100% - 24px);
-  }
-
-  .logo__tag {
-    display: none;
   }
 
   .btn {

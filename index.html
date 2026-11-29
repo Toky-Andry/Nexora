@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nexora — Une expérience 3D page par page</title>
+    <title>Nexora — Studio de design interactif</title>
     <meta
       name="description"
-      content="Nexora, le studio 3D temps réel. Un site expérientiel : chaque page dévoile sa propre scène animée en Three.js."
+      content="Nexora conçoit des interfaces qui prennent du relief : chaque section de ce site dévoile sa propre scène, rendue en direct dans le navigateur."
     />
     <meta name="theme-color" content="#05040a" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b0718'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23a78bfa' stroke-width='2'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.6 27.8 9.3v13.4L16 29.4 4.2 22.7V9.3z' fill='%230b0718' stroke='%23a78bfa' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M11.6 21.4V10.6l8.8 10.8V10.6' fill='none' stroke='%235eead4' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,10 +40,32 @@
 
     <header class="nav">
       <div class="nav__inner">
-        <a class="logo" href="#accueil" aria-label="Nexora, accueil">
-          <span class="logo__mark" aria-hidden="true"></span>
+        <a class="logo" href="#accueil" aria-label="Nexora, retour à l’accueil">
+          <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true">
+            <defs>
+              <linearGradient id="logo-shine" x1="2" y1="1" x2="24" y2="27" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ddd2ff" />
+                <stop offset=".52" stop-color="#8b5cf6" />
+                <stop offset="1" stop-color="#3ddbd9" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M14 1.9 24.6 8v12L14 26.1 3.4 20V8z"
+              fill="none"
+              stroke="url(#logo-shine)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M10.2 18.5V9.5l7.6 9V9.5"
+              fill="none"
+              stroke="url(#logo-shine)"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
           <span class="logo__text">Nexora</span>
-          <span class="logo__tag">3D</span>
         </a>
 
         <nav class="nav__links" aria-label="Navigation principale">
@@ -72,10 +94,7 @@
       <section class="panel panel--hero is-active" id="accueil" data-label="Introduction">
         <div class="wrap panel__grid panel__grid--hero">
           <div class="panel__content">
-            <p class="eyebrow anim" style="--i: 0">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              Studio 3D temps réel
-            </p>
+            <p class="eyebrow anim" style="--i: 0">Atelier de design interactif</p>
 
             <h1 class="hero-title anim" style="--i: 1">
               Donnez une <em>dimension</em><br />
@@ -154,7 +173,7 @@
       <section class="panel panel--features" id="fonctionnalites" data-label="Fonctionnalités">
         <div class="wrap">
           <div class="features__head">
-            <p class="eyebrow eyebrow--plain anim" style="--i: 0">02 — Fonctionnalités</p>
+            <p class="eyebrow eyebrow--plain anim" style="--i: 0">Fonctionnalités</p>
             <h2 class="anim" style="--i: 1">Chaque page,<br />une nouvelle scène.</h2>
             <p class="lead anim" style="--i: 2">
               Une grille de modules qui ondule au rythme de votre défilement.
@@ -213,7 +232,7 @@
       <section class="panel panel--studio" id="studio" data-label="Le studio">
         <div class="wrap panel__grid">
           <div class="panel__content">
-            <p class="eyebrow eyebrow--plain anim" style="--i: 0">03 — Le studio</p>
+            <p class="eyebrow eyebrow--plain anim" style="--i: 0">Le studio</p>
             <h2 class="anim" style="--i: 1">Une matière<br />qui réagit.</h2>
             <p class="lead anim" style="--i: 2">
               Des nœuds, des lumières, des reflets : la matière se déforme sous
@@ -247,7 +266,7 @@
       <section class="panel panel--quote" id="avis" data-label="Avis">
         <div class="wrap panel__grid panel__grid--center">
           <div class="panel__content panel__content--center">
-            <p class="eyebrow eyebrow--plain anim" style="--i: 0">04 — Ils créent avec Nexora</p>
+            <p class="eyebrow eyebrow--plain anim" style="--i: 0">Ils créent avec Nexora</p>
 
             <blockquote class="quote anim" style="--i: 1">
               <span class="quote__mark" aria-hidden="true">“</span>
@@ -287,7 +306,7 @@
       <section class="panel panel--pricing" id="tarifs" data-label="Tarifs">
         <div class="wrap">
           <div class="pricing anim" style="--i: 0">
-            <p class="eyebrow eyebrow--plain">05 — Tarifs</p>
+            <p class="eyebrow eyebrow--plain">Tarifs</p>
             <h2>Un prix simple,<br />un rendu sans limite.</h2>
             <p class="lead lead--center">
               Changez d’offre quand vous voulez. Vos scènes, vos matières et vos
@@ -367,10 +386,7 @@
       <section class="panel panel--cta" id="commencer" data-label="Commencer">
         <div class="wrap panel__grid panel__grid--center">
           <div class="cta-card anim" style="--i: 1">
-            <p class="eyebrow anim" style="--i: 0">
-              <span class="eyebrow__dot" aria-hidden="true"></span>
-              06 — Prêt à commencer ?
-            </p>
+            <p class="eyebrow anim" style="--i: 0">Première scène</p>
             <h2 class="anim" style="--i: 1">Votre prochaine page<br />aura du relief.</h2>
             <p class="lead lead--center anim" style="--i: 2">
               Créez votre première scène en moins de dix minutes. Gratuit, sans
@@ -388,7 +404,7 @@
             </div>
 
             <p class="footnote anim" style="--i: 4">
-              © <span id="year">2026</span> Nexora Studio · Animé avec Three.js
+              © <span id="year">2026</span> Nexora Studio · Tous droits réservés
             </p>
           </div>
         </div>
